@@ -1,3 +1,7 @@
+a:link {
+    color: seagreen;
+}
+
 .visited {
     color: gray !important;
 }
