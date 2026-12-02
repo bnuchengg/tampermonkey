@@ -34,8 +34,8 @@ a:link {
     padding: 5px !important;
 }
 
-.gapgrid > div {
-    width: 91% !important
+.gapgrid > div,.gapgrid > p {
+    width: 95% !important;
 }
 
 .contextmenu {
