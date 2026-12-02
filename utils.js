@@ -452,13 +452,13 @@ const Utils = {
                 imgs.forEach(img => img.classList.add("zoomed"));
                 let pos = 0;
                 window.scrollTimer = loopExec(() => {
-                    pos += 25;
+                    pos += 250;
                     scroll2Pos(pos);
                     if(pos >= getScroller().scrollTopMax){
                         clearInterval(scrollTimer);
                         lazyExec(resetPos);
                     }
-                }, 250);
+                }, 1500);
             }
         }, 3000);
     },
