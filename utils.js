@@ -5,10 +5,8 @@ const Utils = {
         meta.name = 'viewport';
         meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
         document.head.appendChild(meta);
-
         window.pageCache = {};
         window.isScrollDown = true;
-
         window.contextMenu = document.createElement('ul');
         contextMenu.draggable = true;
         contextMenu.ondragend = (event) => contextMenu.style.cssText += `top: ${event.clientY}px`;
@@ -26,25 +24,21 @@ const Utils = {
         contextMenu.classList.add("contextmenu");
         document.body.append(contextMenu);
         window.countDown = lazyExec(() => hide(contextMenu), 1989.64);
-
         window.scheduler = new Scheduler(3,4);
         loopExec((function exec() {
             scheduler.run();
             return exec;
         })());
-
         window.rmList = [];
         loopExec((function exec(){
             if(rmList.length > 0)
                 rmList.shift()?.remove();
             return exec;
         })(), 404);
-
         window.scanned = {};
         window.excludeHosts = /youtube|^x.com|reddit/i;
         window.scrollTimer = null;
         !(excludeHosts.test(host) || /\/$|home/i.test(new URL(document.URL).pathname)) ? autoScroll() : null;
-
         window.rmSelectors = `div.t_like,#preview,#comment .commentmeta,.advert,.ylh-ad-container,.bottom_con,.blurred,svg[icon-name=subtract-circle],shreddit-comment [slot=commentMeta],[slot=commentAvatar],
                               cbau-trigger,shreddit-comment-tree-ad,[slot=actionRow],[slot=full-post-link],.content blockquote,.newfloat,.ui-list-item .quote,.quote-list,
                               .metadata-snippet-container,yt-badge-supported-renderer,.metadata-snippet-container-one-line,shreddit-ad-post,
@@ -111,22 +105,21 @@ const Utils = {
         if (/\/search/i.test(document.URL)) {
             appDiv(ele.querySelector("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img"), "img");
             appDiv(ele.querySelector("[data-testid=tweetText],[data-testid='card.wrapper']"), "text");
-        } else {
+        } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]")){
             while(ele.querySelector("[data-testid=videoComponent]")) {
                 appendCss("height: 360px")(ele.querySelector("[data-testid=videoComponent]"));
                 ele.before(ele.querySelector("[data-testid=videoComponent]"));
                 if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
                     ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
             }
-            if(ele.querySelector("[data-testid=tweetPhoto]")) {
-                ele.querySelector("[data-testid=User-Name]") ? ele.before(ele.querySelector("div[id]")) : null;
-                rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
-                    img.src = img.src.replace("small","large");
-                    const newImg = crImg(img,"img");
-                    newImg.onclick = moveImg;
-                    div.append(newImg); });
-                ele?.remove();
-            }
+            ele.querySelector("[data-testid=User-Name]") ? ele.before(ele.querySelector("div[id]")) : null;
+            rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
+                img.src = img.src.replace("small","large");
+                const newImg = crImg(img,"img");
+                newImg.onclick = moveImg;
+                div.append(newImg);
+            });
+            ele?.remove();
         }
     },
     setCurrent(a) {
