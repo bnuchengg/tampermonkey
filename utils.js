@@ -107,6 +107,28 @@ const Utils = {
             }
         }
     },
+    mediaDiv(ele) {
+        if (/\/search/i.test(document.URL)) {
+            appDiv(ele.querySelector("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img"), "img");
+            appDiv(ele.querySelector("[data-testid=tweetText],[data-testid='card.wrapper']"), "text");
+        } else {
+            while(ele.querySelector("[data-testid=videoComponent]")) {
+                appendCss("height: 360px")(ele.querySelector("[data-testid=videoComponent]"));
+                ele.before(ele.querySelector("[data-testid=videoComponent]"));
+                if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
+                    ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
+            }
+            if(ele.querySelector("[data-testid=tweetPhoto]")) {
+                ele.querySelector("[data-testid=User-Name]") ? ele.before(ele.querySelector("div[id]")) : null;
+                rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
+                    img.src = img.src.replace("small","large");
+                    const newImg = crImg(img,"img");
+                    newImg.onclick = moveImg;
+                    div.append(newImg); });
+                ele?.remove();
+            }
+        }
+    },
     setCurrent(a) {
         const topEle = findParent(a);
         iExec("a.current", ele => {
