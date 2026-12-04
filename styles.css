@@ -74,6 +74,7 @@ img {
 .stickynav a {
     margin: unset !important;
     border-radius: 25%;
+    display: block;
 }
 
 @keyframes blink {
