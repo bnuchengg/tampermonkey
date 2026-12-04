@@ -121,6 +121,30 @@ const Utils = {
             });
             ele?.remove();
         }
+        ele.shadowRoot?.querySelector("[data-testid=action-row],rpl-action-bar")?.remove();
+        if(!/\/r/i.test(document.URL) && (ele.querySelector("shreddit-player")?.shadowRoot?.querySelector("video") || ele.querySelector("shreddit-embed")?.shadowRoot?.querySelector("lite-youtube")))
+            rmElements([ele.querySelector("div[slot=post-media-container]")]);
+        else if(/\/r/i.test(document.URL) && ele.querySelector("shreddit-player")?.shadowRoot?.querySelector("video") && !__("a[href^='https://rapidsave.com']"))
+            ele.after(crLink(`https://rapidsave.com/info?url=${ ele.getAttribute("permalink") }`, "▶️下载"));
+        else if(/\/r/i.test(document.URL) && ele.querySelector("shreddit-embed")?.shadowRoot?.querySelector("lite-youtube")
+                && !__("shreddit-post iframe")){
+            ele.append(html2Element(ele.querySelector("shreddit-embed").html));
+            rmElements([ele.querySelector("div[slot=post-media-container]")]); }
+        if(ele.getAttribute("app-installation-id"))
+            rmElements([ele.closest("article")]);
+        else if(ele.querySelector("[slot=credit-bar]") && ele.querySelector("[data-testid=subreddit-name]")) {
+            const rName = getTxt(ele.querySelector("[data-testid=subreddit-name]"));
+            if(filterSubs.test(rName.slice(2)) || filterLinks.test(getTxt(ele.querySelector("[slot=title]"))))
+                rmElements([ele.closest("article")]);
+            else{
+                ele.querySelector(":scope > a")?.prepend(rName + " 🀄 ");
+                const content = ele.querySelector("shreddit-post-text-body");
+                if(content) {
+                    appendCss("overflow-y: hidden")(content);
+                    content.onclick = () => ele.querySelector("[slot=title]").click(); }
+                ele.querySelector("[slot=credit-bar]")?.remove();
+            }
+        }
     },
     setCurrent(a) {
         const topEle = findParent(a);
