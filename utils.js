@@ -56,6 +56,12 @@ const Utils = {
         window.gapgridSelectors = `.left-comment,.left-content-html,.post-content,.ui-list,.lzl-wrapper,.tucao-container,#page-body,
                                   div#comment,.reply-count-ent,.pb-content-wrap,shreddit-comment-tree > section,
                                   #main,#phpbb > div .content,.lzl-wrapper`.replace(/\n\s+/g,'');
+        window.stickynavSelectors = `.sidebar,.maincontent,.list-news,#page-body,#top:not(a),#content,.home-details,.home-page,
+                                     .aw-common-list,.box,#nsk-body-left,#main,#left,.w1140,.ui-box,.site-shell`.replace(/\n\s+/g,'');
+        window.linkSelectors = `.img_l,.imagetitle_left,.boxnew,.post-title,.post-title-only,.ui-list-item a,a[href*="wzapi.jxnews"],
+                               a[href^='/htm_mob/'],a[href^='/htm_data/'],.block:nth-child(1) li a[href^='/news'],a[href^='/detail'],
+                               .forumbg:not(.announcement) a.topictitle[href^='/t/'],.leftbox a[href^='//news.zhibo8'],a[href^='/article'],
+                               a[href^='/new/thread'],a[href^='more-new-v5.asp']`.replace(/\n\s+/g,'');
         window.destSelectors = "main,#page-body,#main,.tzhanbao,#content,.post-details,.detail-page,.ui-box-content";
         window.bottomSelectors = "a.morecomment,#pl_box,#comment-tree";
         window.onscroll = onScroll;
