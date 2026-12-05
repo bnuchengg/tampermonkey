@@ -30,7 +30,7 @@ a:link {
 
 .gapgrid {
     display: grid !important;
-    row-gap: 10px;
+    row-gap: 5px;
     padding: 5px !important;
 }
 
