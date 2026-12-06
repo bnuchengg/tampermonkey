@@ -119,7 +119,7 @@ const Utils = {
             appDiv(ele.querySelector("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img"), "img");
             appDiv(ele.querySelector("[data-testid=tweetText],[data-testid='card.wrapper']"), "text");
         } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]")){
-            while(ele.querySelector("[data-testid=videoComponent]")) {
+            while(!ele.querySelector("[data-testid=User-Name]") && ele.querySelector("[data-testid=videoComponent]")) {
                 appendCss("height: 360px")(ele.querySelector("[data-testid=videoComponent]"));
                 ele.before(ele.querySelector("[data-testid=videoComponent]"));
                 if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
