@@ -58,12 +58,19 @@ const Utils = {
                                   #main,#phpbb > div .content,.lzl-wrapper`.replace(/\n\s+/g,'');
         window.stickynavSelectors = `.sidebar,.maincontent,.list-news,#page-body,#top:not(a),#content,.home-details,.home-page,
                                      .aw-common-list,.box,#nsk-body-left,#main,#left,.w1140,.ui-box,.site-shell`.replace(/\n\s+/g,'');
+        window.homePages = /(\/|home|6|index-responsive-new.asp|thread0806.php|f_106.htm|(viewforum|index).php)$/i;
         window.linkSelectors = `.img_l,.imagetitle_left,.boxnew,.post-title,.post-title-only,.ui-list-item a,a[href*="wzapi.jxnews"],
                                a[href^='/htm_mob/'],a[href^='/htm_data/'],.block:nth-child(1) li a[href^='/news'],a[href^='/detail'],
                                .forumbg:not(.announcement) a.topictitle[href^='/t/'],.leftbox a[href^='//news.zhibo8'],a[href^='/article'],
                                a[href^='/new/thread'],a[href^='more-new-v5.asp']`.replace(/\n\s+/g,'');
         window.destSelectors = "main,#page-body,#main,.tzhanbao,#content,.post-details,.detail-page,.ui-box-content";
         window.bottomSelectors = "a.morecomment,#pl_box,#comment-tree";
+        window.postFuncMap = { "news.zhibo8.com": `const content = iframe.contentDocument?.querySelector(selector);
+                              if(content && content.querySelector("#hotdiv")){
+                                content.querySelector(".video_box") ? rmElements(Array.from(content.querySelectorAll(".video_box")), true) : null;
+                                iExec("#hotdiv .btn-reply-count a", ele => ele.click(), content);
+                                setTimeout(() => content.querySelector("#hotdiv").parentElement.innerHTML =
+                                content.querySelector("#hotdiv").innerHTML,3000); }` };
         window.onscroll = onScroll;
         [window.r9aeadS, window.goUid, window.newshowfloat, window.open, window.addAdjustedSnigelUnit].forEach(func => func = emptyFunc);
     },
