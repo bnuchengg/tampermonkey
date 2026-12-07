@@ -1,6 +1,7 @@
 const Utils = {
     __: selector => document.querySelector(selector),
     init() {
+        GM_addStyle(GM_getResourceText('myCSS'));
         const meta = document.createElement('meta');
         meta.name = 'viewport';
         meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
@@ -51,8 +52,7 @@ const Utils = {
                                 .reply-list .user_name,.t.t2 th[rowspan],.tpc_detail.fl`.replace(/\n\s+/g,'');
         window.txtSelectors = `.comment-row .comment-content,.comment-html,.postbody .content,.reply-list .case,.ui-list-item-content,
                                .tpc_content,.tpc_cont`.replace(/\n\s+/g,'');
-        window.commentSelectors = `.btn-reply-count a,.show-more-lzl,.show-replies-button,
-                                   button [noun=more_replies]`.replace(/\n\s+/g,'');
+        window.morecmtSelectors = `.btn-reply-count a,.show-more-lzl,.show-replies-button,button [noun=more_replies]`.replace(/\n\s+/g,'');
         window.gapgridSelectors = `.left-comment,.left-content-html,.post-content,.ui-list,.lzl-wrapper,.tucao-container,#page-body,
                                   div#comment,.reply-count-ent,.pb-content-wrap,shreddit-comment-tree > section,
                                   #main,#phpbb > div .content,.lzl-wrapper`.replace(/\n\s+/g,'');
