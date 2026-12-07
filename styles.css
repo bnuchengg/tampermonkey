@@ -42,8 +42,8 @@ a:link {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    left: 3vw;
-    top: 301px;
+    left: 2vw;
+    top: 180px;
     position: fixed;
     opacity: 0.5;
     list-style: none;
