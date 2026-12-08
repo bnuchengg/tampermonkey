@@ -58,6 +58,10 @@ img {
     pointer-events: auto;
 }
 
+video {
+    max-width: 95vw !important;
+}
+
 .zoomed {
     display: block;
     margin: auto;
