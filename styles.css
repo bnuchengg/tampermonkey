@@ -204,6 +204,6 @@ a {
     text-align: center;
 }
 
-.common-container, span:not(.ytp-caption-segment) {
+.common-container, div:lang(zh-Hans), span:not(.ytp-caption-segment) {
     font: bold 16px/1.3 system-ui, diy !important;
 }
