@@ -2,6 +2,10 @@ a:link {
     color: wheat;
 }
 
+a:hover {
+    text-decoration: none !important;
+}
+
 .visited {
     color: gray !important;
 }
