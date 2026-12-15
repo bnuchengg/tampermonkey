@@ -121,7 +121,10 @@ const Utils = {
         } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]")){
             while(!ele.querySelector("[data-testid=User-Name]") && ele.querySelector("[data-testid=videoComponent]")) {
                 appendCss("height: 360px")(ele.querySelector("[data-testid=videoComponent]"));
-                ele.before(ele.querySelector("[data-testid=videoComponent]"));
+                const vid = ele.querySelector("[data-testid=videoComponent]");
+                Array.from(vid.children).forEach(appendCss("pointer-events: none"));
+                vid.onclick = () => vid.querySelector("[aria-label=播放],[aria-label=暂停]")?.click();
+                ele.before(vid);
                 if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
                     ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
             }
