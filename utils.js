@@ -65,6 +65,7 @@ const Utils = {
                                .forumbg:not(.announcement) a.topictitle[href^='/t/'],.leftbox a[href^='//news.zhibo8'],a[href^='/article'],
                                a[href^='/new/thread'],a[href^='more-new-v5.asp']`.replace(/\n\s+/g,'');
         window.destSelectors = "main,#page-body,#main,.tzhanbao,#content,.post-details,.detail-page,.ui-box-content";
+        window.listSelectors = "ul.list_lylb,ul.ui-list,.forumbg:not(.announcement) ul.topics,.ant-tabs-tabpane";
         window.bottomSelectors = "a.morecomment,#pl_box,#comment-tree";
         window.postFuncMap = { "news.zhibo8.com": `const content = iframe.contentDocument?.querySelector(selector);
                               if(content && content.querySelector("#hotdiv")){
@@ -196,6 +197,9 @@ const Utils = {
             if(/cached/.test(ele.classList))
                 scheduler.rmCache(ele);
         }
+    },
+    lazyLoadArray(arr, target, func) {
+        arr.forEach(itm => lazyLoad(itm, target, func));
     },
     mergeLink(div) {
         if (div.querySelectorAll("a").length > 1) {
