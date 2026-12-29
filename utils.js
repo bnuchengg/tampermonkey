@@ -131,14 +131,14 @@ const Utils = {
                     ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
             }
             ele.querySelector("[data-testid=User-Name]") ? ele.before(ele.querySelector("div[id]")) : null;
-            const div = document.createElement("div");
-            iExec("[data-testid=tweetPhoto] img", img => {
+            const pDiv = ele.closest("article")?.children[1];
+            const nDiv = rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
                 img.src = img.src.replace("small","large");
                 const newImg = crImg(img,"img");
                 newImg.onclick = moveImg;
                 div.append(newImg);
-            }, ele);
-            ele.closest("article")?.children[1]?.append(div);
+            });
+            pDiv?.append(nDiv);
             ele?.remove();
         }
         ele.shadowRoot?.querySelector("[data-testid=action-row],rpl-action-bar")?.remove();
@@ -165,6 +165,15 @@ const Utils = {
                 ele.querySelector("[slot=credit-bar]")?.remove();
             }
         }
+    },
+    rpElement(ele, selector, func) {
+        const div = document.createElement("div");
+        if(ele?.querySelector(selector)){
+            iExec(selector, itm => func ? func(itm, div) : div.append(itm), ele);
+            ele.after(div);
+            ele.remove();
+        }
+        return div;
     },
     setCurrent(a) {
         const topEle = findParent(a);
@@ -280,15 +289,7 @@ const Utils = {
             container.textContent = ele?.textContent?.slice(0, 35) + "…";
         ele.closest("article")?.append(container);
         ele.closest("div[aria-labelledby]")?.remove();
-    },
-    rpElement(ele, selector, func) {
-        const div = document.createElement("div");
-        if(ele?.querySelector(selector)){
-            iExec(selector, itm => func ? func(itm, div) : div.append(itm), ele);
-            ele.after(div);
-            ele.remove();
-        }
-    },
+    },    
     rpAttribute(oldAttr, newAttr) {
         return ele => {
             ele.setAttribute(newAttr, ele.getAttribute(oldAttr));
