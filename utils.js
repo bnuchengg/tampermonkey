@@ -121,7 +121,7 @@ const Utils = {
         if (/\/search/i.test(document.URL)) {
             appDiv(ele.querySelector("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img"), "img");
             appDiv(ele.querySelector("[data-testid=tweetText],[data-testid='card.wrapper']"), "text");
-        } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]") && ele.closest("article")?.children.length > 1){
+        } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]")){
             while(!ele.querySelector("[data-testid=User-Name]") && ele.querySelector("[data-testid=videoComponent]")) {
                 const vid = ele.querySelector("[data-testid=videoComponent]");
                 appendCss("height: 360px")(vid);
@@ -134,19 +134,17 @@ const Utils = {
             if(ele.querySelector("[data-testid=User-Name]")){
                 const cTweet = ele.querySelector("div[id]");
                 cTweet.querySelectorAll("img").forEach(img => {
-                    addClass(img.closest("nav"), "through");
+                    addClass(img.closest("nav,a"), "through");
                     addClass(img, "through");
                 });
                 ele.before(cTweet);
             }
-            const pDiv = ele.closest("article")?.children[1];
             const nDiv = rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
                 img.src = img.src.replace("small","large");
                 const newImg = crImg(img,"img");
                 newImg.onclick = moveImg;
                 div.append(newImg);
             });
-            pDiv?.append(nDiv);
             ele?.remove();
         }
         ele.shadowRoot?.querySelector("[data-testid=action-row],rpl-action-bar")?.remove();
