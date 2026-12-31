@@ -527,7 +527,7 @@ const Utils = {
         lazyExec(() => {
             const imgs = Array.from(document.querySelectorAll("img")).filter(img => img.getBoundingClientRect().height >= 150);
             if(imgs.length >= 10){
-                imgs.forEach(img => addClass(img, "zoomed"));
+                imgs.forEach(addClassF("zoomed"));
                 let pos = 0;
                 window.scrollTimer = loopExec(() => {
                     pos += 250;
