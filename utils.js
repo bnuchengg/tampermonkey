@@ -22,7 +22,7 @@ const Utils = {
         liRefresh.style.cssText += "font-size: 32px !important";
         contextMenu.appendChild(liBottom);
         contextMenu.appendChild(liRefresh);
-        contextMenu.classList.add("contextmenu");
+        addClass(contextMenu, "contextmenu");
         document.body.append(contextMenu);
         window.countDown = lazyExec(() => hide(contextMenu), 1989.64);
         window.scheduler = new Scheduler(3,4);
@@ -105,7 +105,7 @@ const Utils = {
     deduplicateTxt(ele) {
         if(/gapgrid/.test(ele.classList) || ele.querySelector(`${userSelectors},.post.search`) || ele.children.length < 2)
             return;
-        ele.classList.add("gapgrid");
+        addClass(ele, "gapgrid");
         const txtList = [];
         Array.from(ele.children).sort((a,b) => txtLength(a) - txtLength(b))
             .filter(itm => !(/script|style|h\d/i.test(itm.tagName) || itm.querySelector("iframe")))
@@ -125,13 +125,20 @@ const Utils = {
             while(!ele.querySelector("[data-testid=User-Name]") && ele.querySelector("[data-testid=videoComponent]")) {
                 const vid = ele.querySelector("[data-testid=videoComponent]");
                 appendCss("height: 360px")(vid);
-                Array.from(vid.children).forEach(appendCss("pointer-events: none"));
+                Array.from(vid.children).forEach(addClassF("through"));
                 vid.onclick = () => vid.querySelector("button")?.click();
                 ele.before(vid);
                 if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
                     ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
             }
-            ele.querySelector("[data-testid=User-Name]") ? ele.before(ele.querySelector("div[id]")) : null;
+            if(ele.querySelector("[data-testid=User-Name]")){
+                const cTweet = ele.querySelector("div[id]");
+                cTweet.querySelectorAll("img").forEach(img => {
+                    addClass(img.closest("nav"), "through");
+                    addClass(img, "through");
+                });
+                ele.before(cTweet);
+            }
             const pDiv = ele.closest("article")?.children[1];
             const nDiv = rpElement(ele, "[data-testid=tweetPhoto] img", (img, div) => {
                 img.src = img.src.replace("small","large");
@@ -184,7 +191,7 @@ const Utils = {
             __(".stickynav").append(findParent(ele));
         });
         __(".stickynav").insertBefore(topEle, findPivot());
-        a.classList.add("current");
+        addClass(a, "current");
         function findPivot(){
             return Array.from(__(".stickynav").children).filter(itm => itm != topEle)[3];
         }
@@ -276,7 +283,7 @@ const Utils = {
     cloneLink(link) {
         const a = crLink(link.href);
         a.textContent = link.title;
-        a.classList.add("title");
+        addClass(a, "title");
         return a;
     },
     appDiv(ele, type) {
@@ -291,7 +298,7 @@ const Utils = {
             container.textContent = ele?.textContent?.slice(0, 35) + "…";
         ele.closest("article")?.append(container);
         ele.closest("div[aria-labelledby]")?.remove();
-    },    
+    },
     rpAttribute(oldAttr, newAttr) {
         return ele => {
             ele.setAttribute(newAttr, ele.getAttribute(oldAttr));
@@ -301,7 +308,7 @@ const Utils = {
         const arr = "vLinks";
         const link = ele.href ? ele.href : ele.textContent;
         if (ss.contains(arr, link)){
-            ele.classList.add("visited");
+            addClass(ele, "visited");
             __(".stickynav").append(findParent(ele));
             rfUnreadCnt();
             return true;
@@ -315,7 +322,7 @@ const Utils = {
             const unreadCnt = document.querySelectorAll("div.stickynav a:not(.visited)").length;
             if(!__("div.stickynav span.count")){
                 const span = crTxt(`${ unreadCnt }`);
-                span.classList.add("count");
+                addClass(span, "count");
                 __("div.stickynav")?.prepend(span);
             } else
                 __("div.stickynav span.count").textContent = `${ unreadCnt }`;
@@ -324,9 +331,14 @@ const Utils = {
             lazyExec(() => toggleClass(toast,'small',"big"));
         }
     },
+    addClass: (ele, cls) => ele?.classList.add(cls),
+    addClassF(cls) {
+        return ele => addClass(ele, cls);
+    },
+    rmClass: (ele, cls) => ele?.classList.remove(cls),
     toggleClass: (ele, cls1, cls2) => {
-        ele.classList.add(cls1);
-        ele.classList.remove(cls2);
+        addClass(ele, cls1);
+        rmClass(ele, cls2);
     },
     crNode(tagName, cssText, action) {
         const map = {"top": "⏫", "bottom": "⏬", "refresh": "🔄️"};
@@ -339,7 +351,7 @@ const Utils = {
     hideTweet(ele) {
         const content = ele.closest("article");
         if (!/processed/.test(ele.classList)) {
-            ele.classList.add("processed");
+            addClass(ele, "processed");
             if (!content.getBoundingClientRect().height)
                 return;
             const button = document.createElement("button");
@@ -360,7 +372,7 @@ const Utils = {
         e.stopPropagation();
         let firstClick = false;
         if (!img.classList.contains("zoomed")) {
-            img.classList.add("zoomed");
+            addClass(img, "zoomed");
             firstClick = true;
         } else
             zoomNext(img);
@@ -509,13 +521,13 @@ const Utils = {
             return item;
         }).filter(item => item == img)[0]?.getAttribute("data-index"));
         const next = this.isScrollDown ? index + 1 : index - 1;
-        imgs[next]?.classList.add("zoomed");
+        addClass(imgs[next], "zoomed");
     },
     autoScroll() {
         lazyExec(() => {
             const imgs = Array.from(document.querySelectorAll("img")).filter(img => img.getBoundingClientRect().height >= 150);
             if(imgs.length >= 10){
-                imgs.forEach(img => img.classList.add("zoomed"));
+                imgs.forEach(img => addClass(img, "zoomed"));
                 let pos = 0;
                 window.scrollTimer = loopExec(() => {
                     pos += 250;
@@ -620,7 +632,7 @@ class Scheduler {
     loading(link){
         this.remove(link);
         this.loadingNum++;
-        link.classList.add("loading");
+        addClass(link, "loading");
     }
 
     loaded(link){
@@ -630,7 +642,7 @@ class Scheduler {
 
     addCache(link, html){
         pageCache[link.href] = html;
-        link.classList.add("cached");
+        addClass(link, "cached");
         this.cacheNum++;
     }
 

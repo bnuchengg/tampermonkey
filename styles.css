@@ -73,6 +73,10 @@ video {
     max-height: unset !important;
 }
 
+.through {
+    pointer-events: none !important;
+}
+
 .stickynav .loading {
     position: unset !important;
     border: 2px dashed black;
