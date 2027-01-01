@@ -63,10 +63,10 @@ const Utils = {
         window.homePages = /(\/|home|6|index-responsive-new.asp|thread0806.php|f_106.htm|(viewforum|index).php)$/i;
         window.linkSelectors = `.img_l,.imagetitle_left,.boxnew,.post-title,.post-title-only,.ui-list-item a,a[href*="wzapi.jxnews"],
                                a[href^='/htm_mob/'],a[href^='/htm_data/'],.block:nth-child(1) li a[href^='/news'],a[href^='/detail'],
-                               .forumbg:not(.announcement) a.topictitle[href^='/t/'],.leftbox a[href^='//news.zhibo8'],a[href^='/article'],
+                               a.topictitle[href^='/t/'],.leftbox a[href^='//news.zhibo8'],a[href^='/article'],
                                a[href^='/new/thread'],a[href^='more-new-v5.asp']`.replace(/\n\s+/g,'');
         window.destSelectors = "main,#page-body,#main,.tzhanbao,#content,.post-details,.detail-page,.ui-box-content";
-        window.listSelectors = "ul.list_lylb,ul.ui-list,.forumbg:not(.announcement) ul.topics,.ant-tabs-tabpane";
+        window.listSelectors = "ul.list_lylb,ul.ui-list,.forumbg:not(.announcement) ul.topics,#recent-topics,.ant-tabs-tabpane";
         window.bottomSelectors = "a.morecomment,#pl_box,#comment-tree";
         window.postFuncMap = { "news.zhibo8.com": `const content = iframe.contentDocument?.querySelector(selector);
                               if(content && content.querySelector("#hotdiv")){
