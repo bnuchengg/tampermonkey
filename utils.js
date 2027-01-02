@@ -1,6 +1,6 @@
 const Utils = {
-    __: selector => document.querySelector(selector),
-    _$: selector => document.querySelectorAll(selector),
+    __: (selector, parent = document) => parent?.querySelector(selector),
+    _$: (selector, parent = document) => parent?.querySelectorAll(selector),
     init() {
         GM_addStyle(GM_getResourceText('myCSS'));
         const meta = document.createElement('meta');
@@ -105,12 +105,12 @@ const Utils = {
         return scroller;
     },
     deduplicateTxt(ele) {
-        if(/gapgrid/.test(ele.classList) || ele.querySelector(`${userSelectors},.post.search`) || ele.children.length < 2)
+        if(/gapgrid/.test(ele.classList) || __(`${userSelectors},.post.search`, ele) || ele.children.length < 2)
             return;
         addClass(ele, "gapgrid");
         const txtList = [];
         Array.from(ele.children).sort((a,b) => txtLength(a) - txtLength(b))
-            .filter(itm => !(/script|style|h\d/i.test(itm.tagName) || itm.querySelector("iframe")))
+            .filter(itm => !(/script|style|h\d/i.test(itm.tagName) || __("iframe", itm)))
             .forEach(item => item.getBoundingClientRect().height < 16 || txtList.includes(item.textContent) ? rmElements([item],true) : addItem(item));
         function addItem(itm) {
             if(itm.textContent){
@@ -121,21 +121,21 @@ const Utils = {
     },
     mediaDiv(ele) {
         if (/\/search/i.test(document.URL)) {
-            appDiv(ele.querySelector("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img"), "img");
-            appDiv(ele.querySelector("[data-testid=tweetText],[data-testid='card.wrapper']"), "text");
-        } else if(ele.querySelector("[data-testid=tweetPhoto],[data-testid=videoComponent]")){
-            while(!ele.querySelector("[data-testid=User-Name]") && ele.querySelector("[data-testid=videoComponent]")) {
-                const vid = ele.querySelector("[data-testid=videoComponent]");
+            appDiv(__("[data-testid=tweetPhoto] img,[data-testid=videoComponent] video,[data-testid='card.wrapper'] img", ele), "img");
+            appDiv(__("[data-testid=tweetText],[data-testid='card.wrapper']", ele), "text");
+        } else if(__("[data-testid=tweetPhoto],[data-testid=videoComponent]", ele)){
+            while(!__("[data-testid=User-Name]", ele) && __("[data-testid=videoComponent]", ele)) {
+                const vid = __("[data-testid=videoComponent]", ele);
                 appendCss("height: 360px")(vid);
                 Array.from(vid.children).forEach(addClassF("through"));
-                vid.onclick = () => vid.querySelector("button")?.click();
+                vid.onclick = () => __("button", vid)?.click();
                 ele.before(vid);
                 if(/\/status/i.test(document.URL) && !__("a[href^='https://www.xsaver.io']"))
                     ele.after(crLink(`https://www.xsaver.io/x-downloader/download.php?url=${ document.URL }`, "▶️下载"));
             }
-            if(ele.querySelector("[data-testid=User-Name]")){
-                const cTweet = ele.querySelector("div[id]");
-                cTweet.querySelectorAll("img").forEach(img => {
+            if(__("[data-testid=User-Name]", ele)){
+                const cTweet = __("div[id]", ele);
+                _$("img", cTweet).forEach(img => {
                     addClass(img.closest("nav,a"), "through");
                     addClass(img, "through");
                 });
@@ -149,35 +149,35 @@ const Utils = {
             });
             ele?.remove();
         }
-        ele.shadowRoot?.querySelector("[data-testid=action-row],rpl-action-bar")?.remove();
-        if(!/\/r/i.test(document.URL) && (ele.querySelector("shreddit-player")?.shadowRoot?.querySelector("video")
-                                          || ele.querySelector("shreddit-embed")?.shadowRoot?.querySelector("lite-youtube")))
-            appendCss("height: 360px")(ele.querySelector("div[slot=post-media-container]"));
-        else if(/\/r/i.test(document.URL) && ele.querySelector("shreddit-player")?.shadowRoot?.querySelector("video") && !__("a[href^='https://rapidsave.com']"))
+        __("[data-testid=action-row],rpl-action-bar", ele.shadowRoot)?.remove();
+        if(!/\/r/i.test(document.URL) && (__("video", __("shreddit-player", ele)?.shadowRoot)
+                                          || __("lite-youtube", __("shreddit-embed", ele)?.shadowRoot)))
+            appendCss("height: 360px")(__("div[slot=post-media-container]", ele));
+        else if(/\/r/i.test(document.URL) && __("video", __("shreddit-player", ele)?.shadowRoot) && !__("a[href^='https://rapidsave.com']"))
             ele.after(crLink(`https://rapidsave.com/info?url=${ ele.getAttribute("permalink") }`, "▶️下载"));
-        else if(/\/r/i.test(document.URL) && ele.querySelector("shreddit-embed")?.shadowRoot?.querySelector("lite-youtube")
+        else if(/\/r/i.test(document.URL) && __("lite-youtube", __("shreddit-embed", ele)?.shadowRoot)
                 && !__("shreddit-post iframe")){
-            ele.append(html2Element(ele.querySelector("shreddit-embed").html));
-            rmElements([ele.querySelector("div[slot=post-media-container]")]); }
+            ele.append(html2Element(__("shreddit-embed", ele).html));
+            rmElements([__("div[slot=post-media-container]", ele)]); }
         if(ele.getAttribute("app-installation-id"))
             rmElements([ele.closest("article")]);
-        else if(ele.querySelector("[slot=credit-bar]") && ele.querySelector("[data-testid=subreddit-name]")) {
-            const rName = getTxt(ele.querySelector("[data-testid=subreddit-name]"));
-            if(filterSubs.test(rName.slice(2)) || filterLinks.test(getTxt(ele.querySelector("[slot=title]"))))
+        else if(__("[slot=credit-bar]", ele) && __("[data-testid=subreddit-name]", ele)) {
+            const rName = getTxt(__("[data-testid=subreddit-name]", ele));
+            if(filterSubs.test(rName.slice(2)) || filterLinks.test(getTxt(__("[slot=title]", ele))))
                 rmElements([ele.closest("article")]);
             else{
-                ele.querySelector(":scope > a")?.prepend(rName + " 🀄 ");
-                const content = ele.querySelector("shreddit-post-text-body");
+                __(":scope > a", ele)?.prepend(rName + " 🀄 ");
+                const content = __("shreddit-post-text-body", ele);
                 if(content) {
                     appendCss("overflow-y: hidden")(content);
-                    content.onclick = () => ele.querySelector("[slot=title]").click(); }
-                ele.querySelector("[slot=credit-bar]")?.remove();
+                    content.onclick = () => __("[slot=title]", ele).click(); }
+                __("[slot=credit-bar]", ele)?.remove();
             }
         }
     },
     rpElement(ele, selector, func) {
         const div = document.createElement("div");
-        if(ele?.querySelector(selector)){
+        if(__(selector, ele)){
             iExec(selector, itm => func ? func(itm, div) : div.append(itm), ele);
             ele.after(div);
             ele.remove();
@@ -222,12 +222,12 @@ const Utils = {
         arr.forEach(itm => lazyLoad(itm, target, func));
     },
     mergeLink(div) {
-        if (div.querySelectorAll("a").length > 1) {
-            const img = div.querySelector("a img");
+        if (_$("a", div).length > 1) {
+            const img = __("a img", div);
             const parent = div == img.closest("div") ? img.closest("a") : img.closest("div");
             div.prepend(img);
             parent?.remove();
-            img.addEventListener("click", (e) => div.querySelector("a").click());
+            img.addEventListener("click", (e) => __("a", div).click());
         }
         return div;
     },
@@ -269,7 +269,7 @@ const Utils = {
                 eval(func);
             lazyExec(() => {
                 scheduler.loaded(link);
-                let html = nvl(iframe.contentDocument?.querySelector(selector)?.outerHTML, '');
+                let html = nvl(__(selector, iframe.contentDocument)?.outerHTML, '');
                 link.getAttribute("cloneLink") ? decorate() : null;
                 scheduler.addCache(link, html);
                 iframe.remove();
@@ -319,7 +319,7 @@ const Utils = {
             };
 
         function rfUnreadCnt(){
-            const unreadCnt = document.querySelectorAll("div.stickynav a:not(.visited)").length;
+            const unreadCnt = _$("div.stickynav a:not(.visited)").length;
             if(!__("div.stickynav span.count")){
                 const span = crTxt(`${ unreadCnt }`);
                 addClass(span, "count");
@@ -419,7 +419,7 @@ const Utils = {
             pEle.textContent = getTxt(pEle).slice(0, limit);
     },
     txtLength: ele => nvl(getTxt(ele).replace(/\s/g,'').length),
-    imgSize: ele => Array.from(ele?.querySelectorAll("img")).filter(img => img.getBoundingClientRect().height >= 150).length,
+    imgSize: ele => Array.from(_$("img", ele)).filter(img => img.getBoundingClientRect().height >= 150).length,
     iRandom: num => Math.random() < num,
     rpImg(tagName, src, rmSelector) {
         return img => {
@@ -444,8 +444,8 @@ const Utils = {
         }},
     speedUp(rate){
         return ele => {
-            if(ele.shadowRoot?.querySelector("video")?.playbackRate == 1){
-                const node = ele.shadowRoot.querySelector("video");
+            if(__("video", ele.shadowRoot)?.playbackRate == 1){
+                const node = __("video", ele.shadowRoot);
                 node.playbackRate = rate;
                 node.muted = true;
             }}},
@@ -463,10 +463,10 @@ const Utils = {
             node.style.cssText = cssText;
         return node;
     },
-    countEmoji: ele => ele.querySelectorAll("img[src^='https://abs.twimg.com/emoji']").length || (ele.textContent.replace(/[\s\u200B-\u200D\u2060\uFEFF\uFE0F]/g,'').length - [...ele.textContent.replace(/[\s\u200B-\u200D\u2060\uFEFF\uFE0F]/g,'')].length),
+    countEmoji: ele => _$("img[src^='https://abs.twimg.com/emoji']", ele).length || (ele.textContent.replace(/[\s\u200B-\u200D\u2060\uFEFF\uFE0F]/g,'').length - [...ele.textContent.replace(/[\s\u200B-\u200D\u2060\uFEFF\uFE0F]/g,'')].length),
     iCss(actionMap, infiniteFlag) {
         Object.entries(actionMap).forEach(([selector, func]) => {
-            if (document.querySelectorAll(selector).length > 0) {
+            if (_$(selector).length > 0) {
                 try {
                     iExec(selector, func);
                 } catch (e) {
@@ -476,7 +476,7 @@ const Utils = {
                     return;
             }
             const timer = loopExec(() => {
-                if (document.querySelectorAll(selector).length > 0) {
+                if (_$(selector).length > 0) {
                     try {
                         iExec(selector, func);
                     } catch (e) {
@@ -489,7 +489,7 @@ const Utils = {
         });
     },
     iExec(selector, func, parent = document) {
-        Array.from(parent?.querySelectorAll(selector) ?? [])
+        Array.from(_$(selector, parent) ?? [])
             .filter(itm => !scanned[selector]?.includes(itm))
             .forEach(typeof func == "string" ? new Function("ele", func) : func);
     },
@@ -515,7 +515,7 @@ const Utils = {
         this.isScrollDown ? contextMenu.replaceChild(liBottom, liTop) : contextMenu.replaceChild(liTop, liBottom);
     },
     zoomNext(img) {
-        const imgs = Array.from(document.querySelectorAll("img")).filter(img => img.getBoundingClientRect().height >= 150);
+        const imgs = Array.from(_$("img")).filter(img => img.getBoundingClientRect().height >= 150);
         const index = Number(imgs.map((item, index) => {
             item.setAttribute("data-index", index);
             return item;
@@ -525,7 +525,7 @@ const Utils = {
     },
     autoScroll() {
         lazyExec(() => {
-            const imgs = Array.from(document.querySelectorAll("img")).filter(img => img.getBoundingClientRect().height >= 150);
+            const imgs = Array.from(_$("img")).filter(img => img.getBoundingClientRect().height >= 150);
             if(imgs.length >= 10){
                 imgs.forEach(addClassF("zoomed"));
                 let pos = 0;
