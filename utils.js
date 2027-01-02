@@ -1,5 +1,6 @@
 const Utils = {
     __: selector => document.querySelector(selector),
+    _$: selector => document.querySelectorAll(selector),
     init() {
         GM_addStyle(GM_getResourceText('myCSS'));
         const meta = document.createElement('meta');
@@ -79,6 +80,7 @@ const Utils = {
     },
     lazyExec: (func, timeout = 1000, ...args) => setTimeout(func, timeout, ...args),
     loopExec: (func, timeout = 1000, ...args) => setInterval(func, timeout, ...args),
+    getRegex: str => new RegExp(str.replace(/\n\s+/g, ''), "i"),
     rmElement(condition) {
         return ele => {
             if (!condition || !excludeHosts.test(host) && eval(condition))
